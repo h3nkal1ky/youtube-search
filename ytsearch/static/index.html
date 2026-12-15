@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Search Rank Finder · Lite</title><link rel="stylesheet" href="/app.css"></head>
+<body><div class="shell">
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-mark">▶</span><div><strong>Search Rank Finder</strong><small>LITE · VERSION 3.1</small></div></div>
+    <div class="divider"></div>
+    <div class="section-label">ПАРАМЕТРЫ ПОИСКА</div>
+    <label for="topic">Тематика или поисковый запрос</label>
+    <textarea id="topic" rows="3" placeholder="Например, valorant tips 2026"></textarea>
+    <p class="hint">Выдача сохраняется в порядке YouTube, а не сортируется по просмотрам.</p>
+    <label for="count">Количество видео</label>
+    <select id="count"><option>25</option><option>50</option><option selected>100</option><option>120</option><option>150</option></select>
+    <label class="check"><input type="checkbox" id="exclude" checked><span>Исключать кириллические названия видео и каналов</span></label>
+    <p class="hint">Так уменьшается доля СНГ-контента; страну происхождения всех каналов определить нельзя.</p>
+    <details class="settings"><summary>Дополнительные настройки</summary>
+      <label for="region">Регион</label>
+      <select id="region"><option value="" selected>Без указания</option><option value="US">США</option><option value="GB">Великобритания</option><option value="CA">Канада</option><option value="AU">Австралия</option><option value="DE">Германия</option><option value="FR">Франция</option><option value="NL">Нидерланды</option><option value="IE">Ирландия</option></select>
+      <p class="hint">«Без указания» не задаёт страну принудительно; IP/VPN может влиять на выдачу.</p>
+      <label for="scrolls">Максимум прокруток</label>
+      <select id="scrolls"><option>30</option><option selected>60</option><option>80</option><option>100</option></select>
+      <label class="check"><input type="checkbox" id="visible"><span>Показывать служебный Chromium для диагностики</span></label>
+    </details>
+    <div class="divider"></div>
+    <button id="search" class="primary">Найти видео</button>
+    <button id="stop" class="secondary" hidden>Остановить поиск</button>
+    <div class="sidebar-note">Без аккаунта Google, API-ключей, vidIQ и расширений Chrome.</div>
+  </aside>
+  <main class="main">
+    <div class="topline"><div><div class="eyebrow">YOUTUBE · ПОИСКОВАЯ ВЫДАЧА</div><h1>Список видео по запросу</h1><p>Прямые ссылки на первые подходящие результаты поиска YouTube.</p></div><div class="status"><span id="status-dot" class="status-dot"></span><span id="status-text">Готов к поиску</span></div></div>
+    <div id="error" class="error" hidden></div>
+    <div class="progress-panel" id="progress" hidden><div class="progress-line"><strong id="progress-text">Ожидание</strong><span id="progress-number"></span></div><div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div></div>
+    <div id="warnings" class="warnings"></div>
+    <div class="summary"><div><span>Видео в списке</span><strong id="stat-found">0</strong></div><div><span>Карточек просмотрено</span><strong id="stat-raw">0</strong></div></div>
+    <section id="empty" class="empty"><div class="empty-icon">⌕</div><h2>Введите поисковый запрос</h2><p>Результаты появятся здесь. После поиска можно копировать весь список ссылок или скачать <b>links.txt</b>.</p></section>
+    <section id="found" hidden>
+      <div class="results-head"><div><div class="eyebrow">РЕЗУЛЬТАТЫ</div><h2>Видео из выдачи</h2></div><div class="buttons"><button id="copy" class="secondary">Копировать все ссылки</button><button id="download" class="primary">Скачать links.txt</button></div></div>
+      <p class="table-note">Порядок сохраняется. № поиска — позиция до фильтрации, № списка — позиция после исключений.</p>
+      <div class="table-wrap"><table><thead><tr><th>№</th><th>Позиция поиска</th><th>Видео</th><th>Просмотры</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+    <footer>Локальный инструмент. YouTube может менять выдачу по региону, времени и персонализации.</footer>
+  </main>
+</div><script src="/app.js" defer></script></body></html>
