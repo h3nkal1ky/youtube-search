@@ -111,6 +111,7 @@ STATE = SearchState()
 
 
 class Handler(BaseHTTPRequestHandler):
+    server: ThreadingHTTPServer
     server_version = 'YouTubeSearchLite/3.0'
 
     def log_message(self, fmt: str, *args) -> None:
@@ -160,7 +161,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         # Local-only service: browser pages from unrelated origins cannot trigger searches.
         origin = self.headers.get('Origin', '')
-        expected_origin = f'http://127.0.0.1:{self.server.server_address[1]}'
+        expected_origin = f'http://127.0.0.1:{self.server.server_port}'
         if origin and origin != expected_origin:
             return self.json_response({'error': 'Запрос с другого сайта запрещён.'}, 403)
         if path not in {'/api/search', '/api/cancel'}:
