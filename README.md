@@ -5,6 +5,8 @@
 
 [Единое приложение](https://github.com/h3nkal1ky/youtube-workspace) · [Comment Desk](https://github.com/h3nkal1ky/youtube-comment-desk)
 
+![Локальная панель поиска](docs/preview.png)
+
 ## Запуск
 
 В Windows с Python 3.13 откройте `setup.bat`, затем `start.bat`. Для Linux и macOS:
